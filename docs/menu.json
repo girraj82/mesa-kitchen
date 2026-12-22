@@ -1,0 +1,254 @@
+[
+  {
+    "name": "Carne Asada Tacos",
+    "price": 12,
+    "portion": "3 pieces",
+    "image": "taco-1.png"
+  },
+  {
+    "name": "Shrimp Tacos",
+    "price": 15,
+    "portion": "3 pieces",
+    "image": "taco-2.png"
+  },
+  {
+    "name": "Barbacoa Tacos",
+    "price": 12,
+    "portion": "3 pieces",
+    "image": "taco-3.png"
+  },
+  {
+    "name": "Tacos Al Pastor",
+    "price": 13,
+    "portion": "3 pieces",
+    "image": "taco-4.png"
+  },
+  {
+    "name": "Tinga Tacos",
+    "price": 11,
+    "portion": "3 pieces",
+    "image": "taco-5.png"
+  },
+  {
+    "name": "Campechanos Tacos",
+    "price": 11,
+    "portion": "3 pieces",
+    "image": "taco-6.png"
+  },
+  {
+    "name": "Carnitas Tacos",
+    "price": 14,
+    "portion": "3 pieces",
+    "image": "taco-7.png"
+  },
+  {
+    "name": "Vegan Tacos",
+    "price": 9,
+    "portion": "3 pieces",
+    "image": "taco-8.png"
+  },
+  {
+    "name": "Wet Burrito",
+    "price": 14,
+    "portion": "1 roll",
+    "image": "burrito-1.png"
+  },
+  {
+    "name": "Poncho Burrito",
+    "price": 15,
+    "portion": "1 roll",
+    "image": "burrito-2.png"
+  },
+  {
+    "name": "Bean & Cheese Burrito",
+    "price": 14,
+    "portion": "1 roll",
+    "image": "burrito-3.png"
+  },
+  {
+    "name": "Breakfast Burrito",
+    "price": 12,
+    "portion": "1 roll",
+    "image": "burrito-4.png"
+  },
+  {
+    "name": "California Burrito",
+    "price": 14,
+    "portion": "1 roll",
+    "image": "burrito-5.png"
+  },
+  {
+    "name": "Chimichanga",
+    "price": 12,
+    "portion": "1 roll",
+    "image": "burrito-6.png"
+  },
+  {
+    "name": "Nacho Tots",
+    "price": 12,
+    "portion": "1 tray",
+    "image": "nachos-1.png"
+  },
+  {
+    "name": "Root Beer Pork Nachos",
+    "price": 12,
+    "portion": "1 tray",
+    "image": "nachos-2.png"
+  },
+  {
+    "name": "Shrimp Nachos",
+    "price": 17,
+    "portion": "1 tray",
+    "image": "nachos-3.png"
+  },
+  {
+    "name": "Chicken Nachos",
+    "price": 11,
+    "portion": "1 tray",
+    "image": "nachos-4.png"
+  },
+  {
+    "name": "Only Nachos",
+    "price": 7,
+    "portion": "1 tray",
+    "image": "nachos-5.png"
+  },
+  {
+    "name": "Pico De Gallo",
+    "price": 5,
+    "portion": "1 bowl",
+    "image": "salsa-1.png"
+  },
+  {
+    "name": "Salsa Guille",
+    "price": 5,
+    "portion": "1 bowl",
+    "image": "salsa-2.png"
+  },
+  {
+    "name": "Tomatillo Salsa",
+    "price": 5,
+    "portion": "1 bowl",
+    "image": "salsa-3.png"
+  },
+  {
+    "name": "Roasted Tomato Salsa",
+    "price": 5,
+    "portion": "1 bowl",
+    "image": "salsa-4.png"
+  },
+  {
+    "name": "Guacamole",
+    "price": 5,
+    "portion": "1 bowl",
+    "image": "salsa-5.png"
+  },
+  {
+    "name": "Corn Salad",
+    "price": 5,
+    "portion": "1 bowl",
+    "image": "side-1.png"
+  },
+  {
+    "name": "Keto Taquitos",
+    "price": 9,
+    "portion": "5 pieces",
+    "image": "side-2.png"
+  },
+  {
+    "name": "Mexican Rice",
+    "price": 5,
+    "portion": "1 bowl",
+    "image": "side-3.png"
+  },
+  {
+    "name": "Cilantro Lime Rice",
+    "price": 5,
+    "portion": "1 bowl",
+    "image": "side-4.png"
+  },
+  {
+    "name": "Chicken Tortilla Soup",
+    "price": 10,
+    "portion": "1 bowl",
+    "image": "side-5.png"
+  },
+  {
+    "name": "Churros",
+    "price": 7,
+    "portion": "5 pieces",
+    "image": "dessert-1.png"
+  },
+  {
+    "name": "Fried Ice Cream",
+    "price": 5,
+    "portion": "1 piece",
+    "image": "dessert-2.png"
+  },
+  {
+    "name": "Dulce De Leche",
+    "price": 4,
+    "portion": "1 bowl",
+    "image": "dessert-3.png"
+  },
+  {
+    "name": "Sweet Corn Cake",
+    "price": 4,
+    "portion": "2 pieces",
+    "image": "dessert-4.png"
+  },
+  {
+    "name": "Sopapillas",
+    "price": 4,
+    "portion": "10 pieces",
+    "image": "dessert-5.png"
+  },
+  {
+    "name": "Conchas",
+    "price": 5,
+    "portion": "10 pieces",
+    "image": "dessert-6.png"
+  },
+  {
+    "name": "Horchata",
+    "price": 4,
+    "portion": "1 glass",
+    "image": "dessert-7.png"
+  },
+  {
+    "name": "Margarita",
+    "price": 5,
+    "portion": "1 glass",
+    "image": "drink-1.png"
+  },
+  {
+    "name": "Michelada",
+    "price": 5,
+    "portion": "1 glass",
+    "image": "drink-2.png"
+  },
+  {
+    "name": "Paloma",
+    "price": 5,
+    "portion": "1 glass",
+    "image": "drink-3.png"
+  },
+  {
+    "name": "Atole",
+    "price": 5,
+    "portion": "1 glass",
+    "image": "drink-4.png"
+  },
+  {
+    "name": "Fruit Detox",
+    "price": 3,
+    "portion": "1 glass",
+    "image": "drink-5.png"
+  },
+  {
+    "name": "Coca Cola",
+    "price": 3,
+    "portion": "1 glass",
+    "image": "drink-6.png"
+  }
+]
