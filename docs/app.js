@@ -1,14 +1,19 @@
 const $=s=>document.querySelector(s)
 const hosted=location.hostname.endsWith('.github.io')
-function receipts(){
- return JSON.parse(localStorage.mesaOrders||'[]')
-}
-function saveDemo(){
- const total=Object.entries(cart).reduce((sum,[i,q])=>sum+menu[i].price*q,0)
- const order={id:crypto.randomUUID().slice(0,6),created:Date.now(),items:cart,seat,total}
- const data=[order,...receipts()].slice(0,30)
- localStorage.mesaOrders=JSON.stringify(data)
- return data
+async function remoteOrders(order={}){
+ let guest=localStorage.getItem('mesa.guest')
+ if(!guest){
+  guest=crypto.randomUUID()
+  localStorage.setItem('mesa.guest',guest)
+ }
+ const response=await fetch('https://mrnkofjcrbtlshenegvz.supabase.co/rest/v1/rpc/mesa_orders',{
+  method:'POST',
+  headers:{apikey:'sb_publishable_M41EYrLGNJLDGgyVtUXHyg_c9PFlPsq','Content-Type':'application/json'},
+  body:JSON.stringify({guest,...order}),
+  signal:AbortSignal.timeout(20000)
+ })
+ if(!response.ok)throw Error('Order service unavailable')
+ return response.json()
 }
 const menu=await fetch('./menu.json').then(r=>r.json())
 const dialog=$('dialog'), panel=$('#panel')
@@ -50,14 +55,14 @@ function bag(){
  const cost=menu[i].price*q
  total+=cost
  return `<div class="row"><div>${menu[i].name}<p>$${cost}</p></div>${controls(i)}</div>`
- }).join('')+(total?`<label>Table <select>${Array.from({length:20},(_,i)=>`<option ${seat===i+1?'selected':''}>${i+1}</option>`).join('')}</select></label><h3>Total &nbsp; $${total}</h3><p>Demo only. No payment or food delivery. ${hosted?"Orders stay in this browser.":""}</p><button class="dark" id="place">Place demo order</button><p role="alert"></p>`:'Choose a dish to get started.')
+ }).join('')+(total?`<label>Table <select>${Array.from({length:20},(_,i)=>`<option ${seat===i+1?'selected':''}>${i+1}</option>`).join('')}</select></label><h3>Total &nbsp; $${total}</h3><p>Demo only. No payment or food delivery. ${hosted?"Receipts are saved online for this browser.":""}</p><button class="dark" id="place">Place demo order</button><p role="alert"></p>`:'Choose a dish to get started.')
  if(!total)return
  $('select').onchange=e=>seat=Number(e.target.value)
  $('#place').onclick=async e=>{
  e.target.disabled=true
  try{
  let data
- if(hosted)data=saveDemo()
+ if(hosted)data=await remoteOrders({cart,table_no:seat})
  else{
  const r=await fetch('/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:cart,seat})})
  if(!r.ok)throw Error()
@@ -77,8 +82,9 @@ async function historyView(data){
  panel.innerHTML='<h2>'+(data?'Order placed!':'My orders')+'</h2><div id="receipts">Loading…</div>'
  const box=$('#receipts')
  try{
- const orders=data||(hosted?receipts():await fetch('/orders').then(r=>r.json()))
+ const orders=data||(hosted?await remoteOrders():await fetch('/orders').then(r=>r.json()))
  box.innerHTML=orders.map(o=>`<hr><h3>#${o.id} · Table ${o.seat} · $${o.total}</h3><p>${new Date(o.created).toLocaleString()}</p>${Object.entries(o.items).map(([i,q])=>q+' × '+menu[i].name).join('<br>')}`).join('')||'No orders yet.'
  }catch{box.textContent='Could not load orders.'}
 }
 render()
+
