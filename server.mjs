@@ -34,11 +34,9 @@ createServer(async(req,res)=>{
    }else if(req.method!=='GET')return send(405,{})
    return send(200,db.prepare('SELECT * FROM orders WHERE owner=? ORDER BY created DESC LIMIT 30').all(owner).map(({id,created,items,total,seat})=>({id:id.slice(0,6),created,items:JSON.parse(items),total,seat})))
   }
-  const f=files.get(req.url==='/'?'/index.html':req.url)
+  const f=files.get(req.url==='/'?'/index.html':req.url.split('?')[0])
   if(!f)return send(404,{})
   const type={html:'text/html; charset=utf-8',js:'text/javascript',css:'text/css',png:'image/png',json:'application/json'}[f.split('.').pop()]
   send(200,type==='application/json'?menu:readFileSync('docs/'+f),type)
  }catch(e){send(e instanceof SyntaxError?400:500,{})}
 }).listen(process.env.PORT||37892,'127.0.0.1',()=>console.log('Mesa ready'))
-
-
