@@ -10,7 +10,7 @@ function saveDemo(){
  localStorage.mesaOrders=JSON.stringify(data)
  return data
 }
-const menu=await fetch('/menu.json').then(r=>r.json())
+const menu=await fetch('./menu.json').then(r=>r.json())
 const dialog=$('dialog'), panel=$('#panel')
 let cart=JSON.parse(localStorage.mesa||'{}'), category='',seat=1
 const categories={'':'All dishes',taco:'Tacos',burrito:'Burritos',nachos:'Nachos',salsa:'Salsas',side:'Sides',dessert:'Desserts',drink:'Drinks'}
@@ -82,4 +82,3 @@ async function historyView(data){
  }catch{box.textContent='Could not load orders.'}
 }
 render()
-
